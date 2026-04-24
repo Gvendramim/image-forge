@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ImageForge — Compressor & Conversor</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap"
+    rel="stylesheet" />
+</head>
+
+<body>
+  <header class="header">
+    <div class="header__brand">
+      <svg class="header__logo" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="36" height="36" rx="8" fill="var(--accent)" />
+        <path d="M8 26L14 16l5 7 4-5 5 8H8z" fill="white" />
+        <circle cx="24" cy="13" r="3" fill="white" opacity="0.7" />
+      </svg>
+      <span class="header__title">Image<strong>Forge</strong></span>
+    </div>
+    <div class="header__actions">
+      <button class="btn-icon" id="themeToggle" title="Alternar tema" aria-label="Alternar tema">
+        <svg id="iconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="5" />
+          <line x1="12" y1="1" x2="12" y2="3" />
+          <line x1="12" y1="21" x2="12" y2="23" />
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+          <line x1="1" y1="12" x2="3" y2="12" />
+          <line x1="21" y1="12" x2="23" y2="12" />
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+        </svg>
+        <svg id="iconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+      </button>
+      <button class="btn-icon" id="batchToggle" title="Modo batch" aria-label="Modo lote">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7" />
+          <rect x="14" y="3" width="7" height="7" />
+          <rect x="3" y="14" width="7" height="7" />
+          <rect x="14" y="14" width="7" height="7" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="upload-section" id="uploadSection">
+      <div class="upload-zone" id="uploadZone" role="button" tabindex="0" aria-label="Área de upload de imagens">
+        <div class="upload-zone__inner">
+          <div class="upload-zone__icon">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M32 44V20M22 30l10-10 10 10" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+                stroke-linejoin="round" />
+              <path
+                d="M16 50h32M10 38c0 0-2-2-2-6a10 10 0 0 1 10-10h1.5A14 14 0 0 1 32 8a14 14 0 0 1 12.5 14H46a10 10 0 0 1 10 10c0 4-2 6-2 6"
+                stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+            </svg>
+          </div>
+          <p class="upload-zone__headline">Arraste imagens aqui</p>
+          <p class="upload-zone__sub">JPG, PNG, WEBP — até 50 MB por arquivo</p>
+          <label class="btn btn--primary" for="fileInput">
+            <svg viewBox="0 0 20 20" fill="currentColor">
+              <path d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" />
+            </svg>
+            Selecionar arquivos
+          </label>
+          <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" multiple hidden />
+        </div>
+        <div class="upload-zone__overlay" id="dropOverlay">
+          <span>Solte aqui!</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="workspace" id="workspace" hidden>
+      <div class="batch-tabs" id="batchTabs" hidden>
+        <div class="batch-tabs__list" id="batchTabList" role="tablist"></div>
+        <button class="btn btn--ghost btn--sm" id="addMoreFiles">
+          <svg viewBox="0 0 20 20" fill="currentColor">
+            <path d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" />
+          </svg>
+          Adicionar
+        </button>
+        <input type="file" id="addMoreInput" accept="image/jpeg,image/png,image/webp" multiple hidden />
+      </div>
+
+      <div class="workspace__grid">
+        <div class="panel panel--preview">
+          <div class="panel__header">
+            <span class="panel__label">Prévia</span>
+            <div class="view-toggle" id="viewToggle">
+              <button class="view-toggle__btn active" data-view="split" title="Comparação lado a lado">
+                <svg viewBox="0 0 20 20" fill="currentColor">
+                  <path
+                    d="M10 2a1 1 0 00-1 1v14a1 1 0 002 0V3a1 1 0 00-1-1zM3 5a1 1 0 011-1h2a1 1 0 010 2H4a1 1 0 01-1-1zm0 5a1 1 0 011-1h2a1 1 0 010 2H4a1 1 0 01-1-1zm0 5a1 1 0 011-1h2a1 1 0 010 2H4a1 1 0 01-1-1zm11-9a1 1 0 011-1h2a1 1 0 010 2h-2a1 1 0 01-1-1zm0 5a1 1 0 011-1h2a1 1 0 010 2h-2a1 1 0 01-1-1zm0 5a1 1 0 011-1h2a1 1 0 010 2h-2a1 1 0 01-1-1z" />
+                </svg>
+              </button>
+              <button class="view-toggle__btn" data-view="original" title="Somente original">
+                <svg viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd"
+                    d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z"
+                    clip-rule="evenodd" />
+                </svg>
+              </button>
+              <button class="view-toggle__btn" data-view="processed" title="Somente processada">
+                <svg viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd"
+                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                    clip-rule="evenodd" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="preview-container" id="previewContainer">
+            <div class="preview-pane preview-pane--original" id="paneOriginal">
+              <span class="preview-pane__badge">Original</span>
+              <img id="imgOriginal" alt="Imagem original" />
+            </div>
+            <div class="preview-divider" id="previewDivider">
+              <div class="preview-divider__handle">
+                <svg viewBox="0 0 16 24" fill="currentColor">
+                  <path d="M5 0h2v24H5zM9 0h2v24H9z" />
+                </svg>
+              </div>
+            </div>
+            <div class="preview-pane preview-pane--processed" id="paneProcessed">
+              <span class="preview-pane__badge">Processada</span>
+              <img id="imgProcessed" alt="Imagem processada" />
+              <div class="processing-overlay" id="processingOverlay">
+                <div class="spinner"></div>
+                <span>Processando…</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="image-meta" id="imageMeta">
+            <span class="meta-item" id="metaDimensions">
+              <svg viewBox="0 0 16 16" fill="currentColor">
+                <path d="M1 1h6v2H3v2H1V1zm8 0h6v4h-2V3h-4V1zM1 9h2v2h4v2H1V9zm12 2h2v4H9v-2h4v-2z" />
+              </svg>
+              <span id="dimensionText">—</span>
+            </span>
+            <span class="meta-item" id="metaType">
+              <svg viewBox="0 0 16 16" fill="currentColor">
+                <path
+                  d="M14 4.5V14a2 2 0 01-2 2H4a2 2 0 01-2-2V2a2 2 0 012-2h5.5L14 4.5zm-3 0A1.5 1.5 0 019.5 3V1H4a1 1 0 00-1 1v12a1 1 0 001 1h8a1 1 0 001-1V4.5h-2z" />
+              </svg>
+              <span id="typeText">—</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="panel panel--controls">
+          <div class="panel__header">
+            <span class="panel__label">Configurações</span>
+          </div>
+
+          <div class="size-comparison" id="sizeComparison">
+            <div class="size-bar">
+              <div class="size-bar__label">
+                <span>Original</span>
+                <strong id="sizeOriginal">—</strong>
+              </div>
+              <div class="size-bar__track">
+                <div class="size-bar__fill size-bar__fill--original" id="barOriginal"></div>
+              </div>
+            </div>
+            <div class="size-bar">
+              <div class="size-bar__label">
+                <span>Processada</span>
+                <strong id="sizeProcessed">—</strong>
+              </div>
+              <div class="size-bar__track">
+                <div class="size-bar__fill size-bar__fill--processed" id="barProcessed"></div>
+              </div>
+            </div>
+            <div class="size-savings" id="sizeSavings" hidden>
+              <span class="savings-badge" id="savingsBadge">—</span>
+              <span id="savingsText">economia</span>
+            </div>
+          </div>
+
+          <hr class="divider" />
+
+          <div class="control-group">
+            <label class="control-group__label">Formato de saída</label>
+            <div class="format-selector" id="formatSelector" role="group" aria-label="Formato de saída">
+              <button class="format-btn active" data-format="image/jpeg" role="radio" aria-checked="true">JPG</button>
+              <button class="format-btn" data-format="image/png" role="radio" aria-checked="false">PNG</button>
+              <button class="format-btn" data-format="image/webp" role="radio" aria-checked="false">WEBP</button>
+            </div>
+          </div>
+
+          <div class="control-group" id="qualityGroup">
+            <div class="control-group__header">
+              <label class="control-group__label" for="qualitySlider">Qualidade</label>
+              <span class="control-group__value" id="qualityValue">85%</span>
+            </div>
+            <div class="slider-wrapper">
+              <input type="range" id="qualitySlider" min="1" max="100" value="85" step="1"
+                aria-label="Qualidade de compressão" />
+              <div class="slider-ticks">
+                <span>Mínimo</span>
+                <span>Máximo</span>
+              </div>
+            </div>
+            <p class="control-hint" id="qualityHint">Valores menores = arquivo menor, qualidade reduzida</p>
+          </div>
+
+          <div class="control-group">
+            <div class="control-group__header">
+              <label class="control-group__label">Redimensionar</label>
+              <label class="toggle" id="resizeToggleLabel">
+                <input type="checkbox" id="resizeToggle" role="switch" />
+                <span class="toggle__track"></span>
+              </label>
+            </div>
+            <div class="resize-controls" id="resizeControls" hidden>
+              <div class="resize-inputs">
+                <div class="input-group">
+                  <label for="resizeWidth">Largura (px)</label>
+                  <input type="number" id="resizeWidth" placeholder="ex: 1280" min="1" max="8000" />
+                </div>
+                <div class="resize-link" id="resizeLinkBtn" title="Manter proporção" aria-pressed="true">
+                  <svg viewBox="0 0 20 20" fill="currentColor">
+                    <path fill-rule="evenodd"
+                      d="M12.586 4.586a2 2 0 112.828 2.828l-3 3a2 2 0 01-2.828 0 1 1 0 00-1.414 1.414 4 4 0 005.656 0l3-3a4 4 0 00-5.656-5.656l-1.5 1.5a1 1 0 101.414 1.414l1.5-1.5zm-5 5a2 2 0 012.828 0 1 1 0 101.414-1.414 4 4 0 00-5.656 0l-3 3a4 4 0 105.656 5.656l1.5-1.5a1 1 0 10-1.414-1.414l-1.5 1.5a2 2 0 11-2.828-2.828l3-3z"
+                      clip-rule="evenodd" />
+                  </svg>
+                </div>
+                <div class="input-group">
+                  <label for="resizeHeight">Altura (px)</label>
+                  <input type="number" id="resizeHeight" placeholder="ex: 720" min="1" max="8000" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="control-group">
+            <label class="control-group__label" for="filenameInput">Nome do arquivo</label>
+            <div class="filename-input-wrapper">
+              <input type="text" id="filenameInput" placeholder="nome-do-arquivo" spellcheck="false" />
+              <span class="filename-ext" id="filenameExt">.jpg</span>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn btn--accent btn--lg" id="downloadBtn" disabled>
+              <svg viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd"
+                  d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z"
+                  clip-rule="evenodd" />
+              </svg>
+              Baixar imagem
+            </button>
+            <button class="btn btn--ghost btn--lg" id="downloadAllBtn" hidden>
+              <svg viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd"
+                  d="M3 17a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zm3.293-7.707a1 1 0 011.414 0L9 10.586V3a1 1 0 112 0v7.586l1.293-1.293a1 1 0 111.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z"
+                  clip-rule="evenodd" />
+              </svg>
+              Baixar todas (<span id="downloadAllCount">0</span>)
+            </button>
+            <button class="btn btn--ghost btn--danger" id="resetBtn">
+              <svg viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd"
+                  d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+                  clip-rule="evenodd" />
+              </svg>
+              Limpar
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="false"></div>
+
+  <canvas id="processingCanvas" hidden></canvas>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
