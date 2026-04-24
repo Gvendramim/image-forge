@@ -96,16 +96,3 @@ Nenhuma biblioteca externa foi utilizada.
 - Todo o processamento ocorre **no thread principal** — sem Web Workers (escopo intencional para simplicidade)
 
 ---
-
-## Compatibilidade
-
-| Browser | Suporte |
-|---|---|
-| Chrome / Edge 90+ | ✅ Completo |
-| Firefox 90+ | ✅ Completo |
-| Safari 15+ | ✅ Completo |
-| Opera 80+ | ✅ Completo |
-
-> WEBP como **saída** requer suporte do browser ao `canvas.toBlob('image/webp')`. Em Safari < 16, o fallback é JPG.
-
----
